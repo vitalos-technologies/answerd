@@ -7,8 +7,8 @@ visibility: public
 stage: Built – activation pending
 health: amber
 progress: 80
-updated: 2026-11-17
-updated_by: session_01Cr6fhcy2Ch1rivzTMCj8ek (engineering); seeded from the Pulse record of 14 Nov 2026, next session to verify
+updated: 2026-12-03
+updated_by: session_014KmrfiN4JY5Fm4SVaqCtwT (engineering)
 ---
 
 # Answerd: status
@@ -17,9 +17,10 @@ updated_by: session_01Cr6fhcy2Ch1rivzTMCj8ek (engineering); seeded from the Puls
 Answerd is Vitalos's UK local-services app: customers find, call, message and book local trades, and businesses get an AI front desk. This repository holds the clickable prototype and the public website; the backend and mobile app live in a separate repository.
 
 ## Now
+- Owner approvals of 3 Dec being prepared: drafts of the privacy notice and terms are in docs/legal/ for legal review
 
 ## Next
-- Publish the privacy notice and terms on the website
+- Publish the privacy notice and terms once the legal review signs off the drafts in docs/legal/
 - Replace hand-written API clients with the shared client package
 - Other follow-ups: tracked privately on Pulse.
 

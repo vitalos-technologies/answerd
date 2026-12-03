@@ -183,3 +183,12 @@ jobs:
         run: |
           if [ -z "$ENQUIRY_SECRET" ]; then echo "No VITALOS_ENQUIRY_SECRET or INBOUND_WEBHOOK_SECRET in GitHub: skipped"; exit 0; fi
           printf '%s' "$ENQUIRY_SECRET" | pnpm exec wrangler secret put VITALOS_ENQUIRY_SECRET --config wrangler.production.jsonc
+      # The on-demand revalidate secret (issue #2): the API signs POST /api/revalidate with it. Copied onto the Worker
+      # from the repo secret ANSWERD_REVALIDATE_SECRET when set; never printed. Not set: skipped, and pages still
+      # refresh on their hourly schedule.
+      - name: Revalidate secret on the Worker (only if set in GitHub)
+        env:
+          REVALIDATE_SECRET: ${{ secrets.ANSWERD_REVALIDATE_SECRET }}
+        run: |
+          if [ -z "$REVALIDATE_SECRET" ]; then echo "No ANSWERD_REVALIDATE_SECRET in GitHub: skipped"; exit 0; fi
+          printf '%s' "$REVALIDATE_SECRET" | pnpm exec wrangler secret put ANSWERD_REVALIDATE_SECRET --config wrangler.production.jsonc
