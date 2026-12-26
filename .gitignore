@@ -40,8 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Claude Code agent worktrees
-/.claude/
+# Claude Code agent worktrees (the project's skills are kept)
+/.claude/*
+!/.claude/skills/
 
 # Playwright
 /test-results/
@@ -51,3 +52,8 @@ next-env.d.ts
 .open-next
 .wrangler
 .dev.vars
+
+# the weekly care report's working files
+/care/
+/.cache/
+__pycache__/
