@@ -57,7 +57,7 @@ pnpm lint
 | Ported page building blocks | `components/web/*` (server components; client islands are `listing-actions`, `listing-dialogs`, `result-filters`, `claim-flow`, `sign-in-flow`, `billing`, `review-form`, `help-search`) |
 | Per-page metadata (canonical, Open Graph) | `lib/seo.ts` |
 | Design tokens, type scale, CSS motion, filter and banner rules | `app/globals.css` |
-| Sitemap, robots | `app/sitemap.ts`, `app/robots.ts` |
+| Sitemap, robots | `app/sitemap.ts`, `app/robots.ts`. `LISTED_IN_SEARCH` in `content/site.ts` is off: every page is `noindex` and the sitemap is empty until the mock data is replaced |
 
 ## Mock data and mock flows
 
@@ -133,6 +133,7 @@ Every page is static except `/review/[token]` for unknown tokens (rendered on re
 
 ## Placeholders to replace before launch
 
+- **Search engines.** Kept out while the data is mock data. Set `LISTED_IN_SEARCH` in `content/site.ts` to `true` once real businesses are in.
 - **Mock data.** Every business, review, price and enquiry count is mock data from the prototype seed. Replace `lib/data/seed.ts` with the Workforce backend before launch.
 - **Mock flows.** Claim, sign-in (Workforce auth), billing and checkout (Stripe Checkout and the Stripe customer portal), and the review link post nothing. Each says so on the page.
 - **Universal links.** `/b/[slug]` only opens the app once the site serves `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` with the real app IDs. Neither file exists yet.

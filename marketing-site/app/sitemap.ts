@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next"
-import { SITE_URL } from "@/content/site"
+import { LISTED_IN_SEARCH, SITE_URL } from "@/content/site"
 import { LEGAL_NAV } from "@/content/legal"
 import { AREAS, LEAF_CATEGORIES, categoryListings } from "@/lib/data/queries"
 import { seed } from "@/lib/data/seed"
 import { apiMode } from "@/lib/data/source"
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!LISTED_IN_SEARCH) return []
   const lastModified = new Date()
   const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "weekly") => ({ url: `${SITE_URL}${path}`, lastModified, changeFrequency, priority })
   return [
