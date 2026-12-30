@@ -5,7 +5,7 @@ import { Providers } from "@/components/site/providers"
 import { QrCode } from "@/components/site/qr-code"
 import { MarkSprite } from "@/components/brand/Mark"
 import { StatusBarSprite } from "@/components/site/phone/device"
-import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL, site } from "@/content/site"
+import { APP_STORE_URL, LISTED_IN_SEARCH, PLAY_STORE_URL, SITE_URL, site } from "@/content/site"
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], display: "swap" })
 
@@ -29,11 +29,9 @@ export const metadata: Metadata = {
     title: site.metaTitle,
     description: site.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-  },
+  robots: LISTED_IN_SEARCH
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }
+    : { index: false, follow: true },
 }
 
 export const viewport: Viewport = { themeColor: "#FFFFFF" }

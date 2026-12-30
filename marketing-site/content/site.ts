@@ -2,6 +2,13 @@
 
 export const SITE_URL = "https://answerd.vitalos.co.uk"
 
+/**
+ * Whether search engines may list the website. Off while its businesses, reviews and prices are mock data
+ * (README, "Placeholders to replace before launch"): every page then says `noindex` and the sitemap is empty.
+ * robots.txt keeps allowing crawlers, because one that may not open a page never sees its `noindex`.
+ */
+export const LISTED_IN_SEARCH: boolean = false
+
 /** Store links. Until the apps are live both point to the download section. Set APP_STORE_URL / PLAY_STORE_URL at build time. */
 export const APP_STORE_URL = process.env.APP_STORE_URL || "/#download"
 export const PLAY_STORE_URL = process.env.PLAY_STORE_URL || "/#download"
