@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreDependencies": ["@tailwindcss/turbopack"],
+  "workspaces": {
+    ".": { "entry": ["open-next.config.ts", "scripts/page_speed.cjs"] },
+    "marketing-site": { "entry": ["open-next.config.ts"] }
+  }
+}
