@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // The marketing site is a separate Next.js project with its own lint config
     "marketing-site/**",
     ".claude/**",
+    // The care kit's script, the same file in every project: CommonJS, so it runs without a build
+    "scripts/page_speed.cjs",
     // Cloudflare build output
     ".open-next/**",
     ".wrangler/**",

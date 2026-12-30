@@ -1,0 +1,57 @@
+{
+  "about": "The weekly report (scripts/weekly_care.py). `project` is all it knows about this repository; an empty list switches a check off. `looked_at` is what the scans have shown and a person has looked at: `tool:rule:path` and how many; more than that number, or anything not here, is new. When one is fixed, take its line out.",
+  "project": {
+    "workflow": "ci.yml",
+    "not_tests": [],
+    "kinds": [["full", ["Prototype", "Website"]]],
+    "quick": {"kind": "full", "minutes": 15},
+    "code": ["app", "components", "lib", "scripts", "marketing-site"],
+    "python": [],
+    "unused": {
+      "look_in": [],
+      "callers": []
+    },
+    "commands": {
+      "security": [
+        ["Node packages: the prototype", "npx --yes pnpm@10.28.0 audit --audit-level high"],
+        ["Node packages: the website", "npx --yes pnpm@10.28.0 -C marketing-site audit --audit-level high"]
+      ],
+      "dead-code": [
+        ["Unused files and packages", "npx --yes pnpm@10.28.0 install --frozen-lockfile --ignore-scripts > /dev/null && npx --yes knip@5 --no-progress --include files,dependencies"]
+      ]
+    },
+    "site": "https://answerd.vitalos.co.uk",
+    "cookies": {},
+    "main_content_seconds": 2.0,
+    "pages": [
+      ["Home", "/", 0],
+      ["A service", "/plumbers", 0],
+      ["A business", "/b/swift-plumbing-heating", 0],
+      ["For businesses", "/for-businesses", 0],
+      ["Pricing", "/pricing", 0]
+    ],
+    "runbook": ".claude/skills/weekly-care/SKILL.md"
+  },
+  "rules_not_used": {},
+  "looked_at": [
+    {
+      "on": "26 Dec 2026",
+      "why": "The checkout keeps the job's own short-lived token in the working copy. No job hands the working copy on: the only artifact is ci.yml's test-results/ folder, and update-answerd-client.yml needs the token to push its branch.",
+      "found": {
+        "zizmor:artipacked:ci.yml": 3,
+        "zizmor:artipacked:deploy.yml": 3,
+        "zizmor:artipacked:update-answerd-client.yml": 1
+      }
+    },
+    {
+      "on": "26 Dec 2026",
+      "why": "pnpm's set-up action is named by a version tag in CI, whose token can only read and which holds no deploy key; deploy.yml pins it to a commit. Pin it here when it is next changed.",
+      "found": {"zizmor:unpinned-uses:ci.yml": 3}
+    },
+    {
+      "on": "26 Dec 2026",
+      "why": "Deploy waits for CI with workflow_run. Its first job goes on only for CI runs of a push to main, never for a pull request's, and every other job needs that one.",
+      "found": {"zizmor:dangerous-triggers:deploy.yml": 1}
+    }
+  ]
+}
